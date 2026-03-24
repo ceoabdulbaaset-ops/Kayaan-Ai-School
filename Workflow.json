@@ -1,0 +1,1917 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        352
+      ],
+      "id": "d2fe13d9-993f-43cc-a001-054c51676673",
+      "name": "WhatsApp Trigger",
+      "webhookId": "0953b06b-f4ed-499b-b154-3d11f180d003",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "1bnbbs1BhBthfGq0",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "filterByFormula": "={WhatsApp Number} = '{{ $json.messages[0].from }}'",
+        "options": {
+          "fields": []
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        448
+      ],
+      "id": "43457b6d-e75b-4f08-9578-a06e475321de",
+      "name": "Search records",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9456ee3d-36a6-4b46-953e-f13e3837de38",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        448
+      ],
+      "id": "ef2b43f7-8060-493c-9540-c44d264927de",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "WhatsApp Number": "={{ $('WhatsApp Trigger').first().json.messages[0].from }}",
+            "Status": "Active",
+            "Current Video Number": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        544
+      ],
+      "id": "49db8128-087f-4b74-a7e6-244d4c32204c",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1062517433610924",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').first().json.messages[0].from }}",
+        "textBody": "Welcome to Kayaan AI School! 🚀 We are thrilled to have you. Please reply with the word ENROLL to begin",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        544
+      ],
+      "id": "10fd4ed6-ea46-4583-baa0-5459e13cf933",
+      "name": "Send message",
+      "webhookId": "339c1773-3c94-4afe-8cd9-51edcc496de5",
+      "alwaysOutputData": true,
+      "credentials": {
+        "whatsAppApi": {
+          "id": "u3oiymHEzO52KMRA",
+          "name": "WhatsApp account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a12fcb9a-45f7-42b8-b4f1-372cf65f8558",
+              "leftValue": "=={{ $('WhatsApp Trigger').first().json.messages[0].text.body }}",
+              "rightValue": "=Enroll",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "3e5064e9-aa24-4052-b465-5c5aa6e59c3c",
+              "leftValue": "=={{ $('WhatsApp Trigger').first().json.messages[0].text.body }}",
+              "rightValue": "Done",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        352
+      ],
+      "id": "e0e79133-3b6d-471d-8c0e-abb679563ade",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1062517433610924",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').first().json.messages[0].from }}",
+        "textBody": "={{ $json['WhatsApp Message Text'] }}\n\n{{ $json['Video Link'] }}\n",
+        "additionalFields": {
+          "previewUrl": true
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        352
+      ],
+      "id": "9418741c-8272-4f55-b1f3-3145fc07161f",
+      "name": "Send message1",
+      "webhookId": "c3d3d341-ceb7-44b1-8eea-bd7d623a537c",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "u3oiymHEzO52KMRA",
+          "name": "WhatsApp account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "WhatsApp Number": "={{ $json['WhatsApp Number'] }}",
+            "Current Video Number": "={{ ($json['Current Video Number'] || 0) + 1 }}"
+          },
+          "matchingColumns": [
+            "id",
+            "WhatsApp Number",
+            "Current Video Number"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Payment Reference",
+              "displayName": "Payment Reference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        352
+      ],
+      "id": "d8c7f115-0b99-4f05-8b20-54b8d14ac7cc",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblJa8kbI7Hbf8hHW",
+          "mode": "list",
+          "cachedResultName": "Curriculum",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblJa8kbI7Hbf8hHW"
+        },
+        "filterByFormula": "==AND({Course Name} = '{{ $('If1').item.json['Enrolled Course'] }}', {Video Number} = {{ $json.fields['Current Video Number'] || $json['Current Video Number'] }})",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        352
+      ],
+      "id": "617be8be-801f-489b-9f7c-3b6bcd294af4",
+      "name": "Search records1",
+      "alwaysOutputData": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "1d0ac4b1-6c1f-473d-a069-019643fd372a",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -896,
+        -256
+      ],
+      "id": "3a562e54-8dad-40ca-8626-34e871909e2b",
+      "name": "Webhook",
+      "webhookId": "1d0ac4b1-6c1f-473d-a069-019643fd372a"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Payment Reference": "={{ $json.body.data.reference }}",
+            "WhatsApp Number": "={{ $json.body.data.customer.phone }}",
+            "Paystack Email": "={{ $json.body.data.customer.email }}",
+            "Full Name": "={{ $json.body.data.customer.first_name }}{{ $json.body.data.customer.last_name }}",
+            "Enrolled Course": "AI Awareness & Scalability",
+            "Current Video Number": 1,
+            "Status": "Active"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Payment Reference",
+              "displayName": "Payment Reference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        -448
+      ],
+      "id": "a8637b8e-9f04-4b34-bfc1-acfad8b05c7e",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.data.amount }}",
+                    "rightValue": 1000000,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "ad256ea8-e302-4115-a9b4-5c9228d03820"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "54a7538d-0a2b-4f13-9bc2-e74e482fac3a",
+                    "leftValue": "={{ $json.body.data.amount }}",
+                    "rightValue": 500000,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "525534d2-20c8-4846-9df9-599628202ffc",
+                    "leftValue": "={{ $json.body.data.amount }}",
+                    "rightValue": 2500000,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -672,
+        -272
+      ],
+      "id": "0d406f3f-c7d1-46d6-86c7-6799ca3b33d9",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Payment Reference": "={{ $json.body.data.reference }}",
+            "WhatsApp Number": "={{ $json.body.data.customer.phone }}",
+            "Paystack Email": "={{ $json.body.data.customer.email }}",
+            "Full Name": "={{ $json.body.data.customer.first_name }}{{ $json.body.data.customer.last_name }}",
+            "Enrolled Course": "AI for Mobile",
+            "Current Video Number": 1,
+            "Status": "Active"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Payment Reference",
+              "displayName": "Payment Reference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": false
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        -256
+      ],
+      "id": "4cf1a1d3-57f2-4d25-9332-f4f7fc705c2a",
+      "name": "Create a record2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Payment Reference": "={{ $json.body.data.reference }}",
+            "WhatsApp Number": "={{ $json.body.data.customer.phone }}",
+            "Paystack Email": "={{ $json.body.data.customer.email }}",
+            "Full Name": "={{ $json.body.data.customer.first_name }}{{ $json.body.data.customer.last_name }}",
+            "Enrolled Course": "AI Automation",
+            "Current Video Number": 1,
+            "Status": "Active"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Payment Reference",
+              "displayName": "Payment Reference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        -64
+      ],
+      "id": "feb6721f-9f68-4b9e-acfb-967c439ec149",
+      "name": "Create a record3",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4988a791-6705-4b11-8eb1-52a401375bf4",
+              "leftValue": "={{ $('WhatsApp Trigger').first().json.messages[0].text.body }}",
+              "rightValue": "?reference=",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -672,
+        352
+      ],
+      "id": "4bd9ffda-91c0-4579-bb88-3f7f80c71e19",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "filterByFormula": "=={Payment Reference} = '{{ $('WhatsApp Trigger').first().json.messages[0].text.body.split('?reference=')[1] }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -448,
+        160
+      ],
+      "id": "047764c1-7c72-4068-a5c2-c07dac7291b9",
+      "name": "Search records2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app3RmxEoxZK3NUev",
+          "mode": "list",
+          "cachedResultName": "Kayaan AI School",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblu2jjxhk9m325Nt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/app3RmxEoxZK3NUev/tblu2jjxhk9m325Nt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Current Video Number": 0,
+            "id": "={{ $json.id }}",
+            "WhatsApp Number": "={{ $('WhatsApp Trigger').first().json.messages[0].from }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "WhatsApp Number",
+              "displayName": "WhatsApp Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Paystack Email",
+              "displayName": "Paystack Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Enrolled Course",
+              "displayName": "Enrolled Course",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "AI Awareness & Scalability",
+                  "value": "AI Awareness & Scalability"
+                },
+                {
+                  "name": "AI for Mobile",
+                  "value": "AI for Mobile"
+                },
+                {
+                  "name": "AI Automation",
+                  "value": "AI Automation"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Current Video Number",
+              "displayName": "Current Video Number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Active Date",
+              "displayName": "Last Active Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Active",
+                  "value": "Active"
+                },
+                {
+                  "name": "Inactive",
+                  "value": "Inactive"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Badges Earned",
+              "displayName": "Badges Earned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Starter",
+                  "value": "Starter"
+                },
+                {
+                  "name": "Milestone 1",
+                  "value": "Milestone 1"
+                },
+                {
+                  "name": "Milestone 2",
+                  "value": "Milestone 2"
+                },
+                {
+                  "name": "Course Complete",
+                  "value": "Course Complete"
+                },
+                {
+                  "name": "Consistent",
+                  "value": "Consistent"
+                },
+                {
+                  "name": "Fast Learner",
+                  "value": "Fast Learner"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Payment Reference",
+              "displayName": "Payment Reference",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -224,
+        160
+      ],
+      "id": "27b69ed6-f4e3-4dc6-a4ee-d9e6d3f8bac7",
+      "name": "Update record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "OKqHvEtG9USDhcxC",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1062517433610924",
+        "recipientPhoneNumber": "=={{ $('WhatsApp Trigger').first().json.messages[0].from }}",
+        "textBody": "Payment verified! 🚀 Welcome to Kayaan AI School. Your seat is officially locked in. Reply with the word ENROLL right now to unlock your first masterclass.",
+        "additionalFields": {
+          "previewUrl": false
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        160
+      ],
+      "id": "f78ba5c5-e9e9-4f32-9f9d-47b7fc678d3e",
+      "name": "Send message3",
+      "webhookId": "68bf4e20-c39b-4ce9-b5e7-0079bd6cb371",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "u3oiymHEzO52KMRA",
+          "name": "WhatsApp account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1062517433610924",
+        "recipientPhoneNumber": "={{ $('If1').item.json['WhatsApp Number'] }}",
+        "textBody": "Great job finishing Class 1! 🎉 Here is the link to Class 2: [https://youtu.be/SQW7jvSUYFQ?si=467eLjEWz0pi1d7Z]. Reply DONE when you finish this one to keep leveling up!",
+        "additionalFields": {
+          "previewUrl": true
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        -672,
+        768
+      ],
+      "id": "57641001-0602-4bea-b643-179f5962c76e",
+      "name": "Send message2",
+      "webhookId": "a67da01d-911f-4f72-a9a5-5e2de267b1bf",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "u3oiymHEzO52KMRA",
+          "name": "WhatsApp account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e0ce2c02-ed62-44a8-8b1e-2a84fb2ade19",
+              "leftValue": "=={{ $('WhatsApp Trigger').first().json.messages[0].text.body }}",
+              "rightValue": "Done",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -896,
+        768
+      ],
+      "id": "44954d95-7670-4649-b523-402c2b5b3cea",
+      "name": "If2",
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Update record": {
+      "main": [
+        [
+          {
+            "node": "Search records1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records1": {
+      "main": [
+        [
+          {
+            "node": "Send message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Search records2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records2": {
+      "main": [
+        [
+          {
+            "node": "Update record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record1": {
+      "main": [
+        [
+          {
+            "node": "Send message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        []
+      ]
+    },
+    "Create a record2": {
+      "main": [
+        []
+      ]
+    },
+    "Create a record3": {
+      "main": [
+        []
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "743ba38e-6028-46b2-b03f-4822488f762c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0c322833fa516884a88063cbddd5443a7af9398f075c366e351aa322156b37ba"
+  },
+  "id": "LQB88MAwqDpajYq9",
+  "tags": []
+}
